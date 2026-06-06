@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAH-MCA-CET Syllabus Tracker</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fff8fb;
@@ -20,75 +20,120 @@
   --green:#22c55e;
   --green-bg:#dcfce7;
   --green-text:#15803d;
+  --green-border:#86efac;
+  --amber:#f59e0b;
+  --amber-bg:#fef3c7;
+  --amber-text:#92400e;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;min-height:100vh;}
 
-/* HEADER */
-.header{background:var(--surface);border-bottom:1px solid var(--border);padding:20px 20px 16px;}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:18px 16px 14px;}
 .header-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-.logo{width:42px;height:42px;background:var(--pink-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
-.header-text h1{font-size:18px;font-weight:700;color:var(--text);}
+.logo{width:42px;height:42px;background:var(--pink-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.header-text h1{font-size:18px;font-weight:800;color:var(--text);}
 .header-text p{font-size:12px;color:var(--muted);margin-top:2px;}
-
-/* OVERALL PROGRESS */
-.overall{background:var(--pink-light);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:6px;}
+.overall{background:var(--pink-light);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-bottom:10px;}
 .overall-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
 .overall-label{font-size:13px;font-weight:600;color:var(--text);}
-.overall-pct{font-size:22px;font-weight:700;color:var(--pink);}
-.prog-track{height:10px;background:var(--border);border-radius:10px;overflow:hidden;}
+.overall-pct{font-size:22px;font-weight:800;color:var(--pink);}
+.prog-track{height:10px;background:rgba(233,30,140,0.15);border-radius:10px;overflow:hidden;}
 .prog-fill{height:100%;background:var(--pink);border-radius:10px;transition:width .4s ease;}
-.overall-sub{font-size:11px;color:var(--muted);margin-top:6px;}
+.overall-sub{font-size:11px;color:var(--muted);margin-top:5px;}
+.stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center;}
+.stat .num{font-size:17px;font-weight:700;color:var(--pink);}
+.stat .lbl{font-size:11px;color:var(--muted);margin-top:1px;}
 
-/* EXAM STATS */
-.stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:0;}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:center;}
-.stat .num{font-size:18px;font-weight:700;color:var(--pink);}
-.stat .lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.wrap{padding:14px 14px 50px;}
 
-/* WRAP */
-.wrap{padding:16px 16px 40px;}
-
-/* SUBJECT CARD */
 .subj{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden;}
 .subj-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;cursor:pointer;user-select:none;}
 .subj-hd:hover{background:var(--bg2);}
 .subj-left{display:flex;align-items:center;gap:10px;}
 .subj-emoji{width:38px;height:38px;background:var(--pink-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
-.subj-title{font-size:14px;font-weight:600;color:var(--text);}
+.subj-title{font-size:14px;font-weight:700;color:var(--text);}
 .subj-meta{font-size:11px;color:var(--muted);margin-top:2px;}
-.right-side{display:flex;align-items:center;gap:8px;flex-shrink:0;}
-.marks-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--pink-light);color:var(--pink);}
-.subj-prog{font-size:11px;font-weight:600;color:var(--pink);min-width:32px;text-align:right;}
-.chevron{color:var(--muted);font-size:15px;transition:transform .25s;}
+.right-side{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.marks-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--pink-light);color:var(--pink);}
+.subj-prog{font-size:11px;font-weight:700;color:var(--pink);min-width:30px;text-align:right;}
+.chevron{color:var(--muted);font-size:15px;transition:transform .25s;display:inline-block;}
 .chevron.open{transform:rotate(180deg);}
-
-/* SUBJ PROGRESS BAR */
-.subj-pbar{height:3px;background:var(--border);margin:0 14px 0;}
+.subj-pbar{height:3px;background:var(--border);margin:0 14px;}
 .subj-pfill{height:100%;background:var(--pink);border-radius:3px;transition:width .4s;}
-
 .body{display:none;border-top:1px solid var(--border);padding:14px;}
 .body.open{display:block;}
-
-/* TOPIC GROUP */
-.tg{margin-bottom:14px;}
+.tg{margin-bottom:13px;}
 .tg:last-child{margin-bottom:0;}
-.tg-title{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;}
+.tg-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px;}
 .chips{display:flex;flex-wrap:wrap;gap:6px;}
-
-/* CHIP — the main toggle */
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:5px 11px;border-radius:20px;border:1px solid var(--border2);background:#fff;color:var(--text);cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:5px 11px;border-radius:20px;border:1px solid var(--border2);background:#fff;color:var(--text);cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;user-select:none;}
 .chip:hover{background:var(--pink-light);}
-.chip.done{background:var(--green-bg);border-color:#86efac;color:var(--green-text);}
-.chip .ck{font-size:12px;display:none;}
+.chip.done{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text);}
+.chip .ck{display:none;font-size:11px;}
 .chip.done .ck{display:inline;}
-.chip .txt{}
-
-/* TIP */
 .tip-box{margin-top:12px;background:var(--bg2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5;border:1px solid var(--border);}
 
-/* RESET */
-.reset-btn{display:block;width:100%;margin-top:16px;padding:10px;background:#fff;border:1px solid var(--border2);border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;}
+/* MOCK UNLOCK BUTTON */
+.mock-btn-wrap{padding:12px 14px;border-top:1px solid var(--border);}
+.mock-btn{width:100%;padding:12px;border-radius:12px;font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;border:none;transition:all .2s;}
+.mock-btn.locked{background:var(--bg2);color:var(--muted);border:1.5px dashed var(--border2);cursor:not-allowed;}
+.mock-btn.unlocked{background:var(--pink);color:#fff;border:none;box-shadow:0 4px 14px rgba(233,30,140,0.3);}
+.mock-btn.unlocked:hover{background:#c9197a;}
+.mock-btn.unlocked:active{transform:scale(0.98);}
+.lock-note{text-align:center;font-size:11px;color:var(--muted);margin-top:6px;}
+
+/* ===== MODAL OVERLAY ===== */
+.overlay{display:none;position:fixed;inset:0;background:rgba(61,26,46,0.5);z-index:200;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;}
+.overlay.show{display:flex;}
+.modal{background:var(--surface);border-radius:20px;width:100%;max-width:480px;margin:auto;overflow:hidden;border:1px solid var(--border);}
+.modal-header{background:var(--pink-light);padding:18px 18px 14px;border-bottom:1px solid var(--border);}
+.modal-header h2{font-size:17px;font-weight:800;color:var(--text);}
+.modal-header p{font-size:12px;color:var(--muted);margin-top:3px;}
+.modal-body{padding:18px;}
+
+/* QUESTION */
+.q-counter{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.3px;}
+.q-text{font-size:15px;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:16px;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.opt{padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;transition:all .18s;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.4;}
+.opt:hover:not(:disabled){background:var(--pink-light);border-color:var(--pink-mid);}
+.opt.correct{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text);}
+.opt.wrong{background:#fee2e2;border-color:#fca5a5;color:#991b1b;}
+.opt.show-correct{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text);}
+.opt:disabled{cursor:not-allowed;}
+.q-prog{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;}
+.qd{width:10px;height:10px;border-radius:50%;background:var(--border);}
+.qd.ans-right{background:var(--green);}
+.qd.ans-wrong{background:#ef4444;}
+.qd.current{background:var(--pink);}
+
+.next-btn{width:100%;margin-top:16px;padding:12px;background:var(--pink);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;display:none;}
+.next-btn:hover{background:#c9197a;}
+.next-btn.show{display:block;}
+
+/* RESULT */
+.result-wrap{text-align:center;padding:10px 0;}
+.result-score{font-size:52px;font-weight:800;color:var(--pink);line-height:1;}
+.result-max{font-size:16px;color:var(--muted);margin-bottom:8px;}
+.result-pct{font-size:28px;font-weight:700;margin-bottom:4px;}
+.result-msg{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.5;}
+.result-breakdown{background:var(--bg2);border-radius:12px;padding:12px 14px;text-align:left;margin-bottom:18px;border:1px solid var(--border);}
+.rb-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0;}
+.rb-row:not(:last-child){border-bottom:1px solid var(--border);}
+.rb-label{color:var(--muted);}
+.rb-val{font-weight:700;}
+.rb-val.good{color:var(--green-text);}
+.rb-val.bad{color:#dc2626;}
+.result-btns{display:flex;gap:8px;}
+.result-btns button{flex:1;padding:11px;border-radius:12px;font-size:13px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;border:1.5px solid var(--border2);}
+.btn-retry{background:var(--pink);color:#fff;border:none;}
+.btn-close{background:#fff;color:var(--muted);}
+.btn-retry:hover{background:#c9197a;}
+.btn-close:hover{background:var(--bg2);}
+
+.reset-btn{display:block;width:100%;margin-top:14px;padding:10px;background:#fff;border:1px solid var(--border2);border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;}
 .reset-btn:hover{background:var(--pink-light);color:var(--pink);}
 </style>
 </head>
@@ -98,8 +143,8 @@ body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans
   <div class="header-top">
     <div class="logo">🎯</div>
     <div class="header-text">
-      <h1>MAH-MCA-CET Syllabus</h1>
-      <p>Topic complete karo — progress track karo</p>
+      <h1>MAH-MCA-CET Tracker</h1>
+      <p>Complete topics → Unlock Mock Test</p>
     </div>
   </div>
   <div class="overall">
@@ -120,133 +165,308 @@ body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans
 
 <div class="wrap" id="mainWrap"></div>
 
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Mock Test</h2>
+      <p id="modalSub">Read each question carefully</p>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
 <script>
 const subjects = [
   {
     id:"maths", emoji:"📊", title:"Mathematics & Statistics",
     marks:"60 marks — 30 questions", pill:"Most Important",
-    tip:"Class 11-12 level Maths hai. Algebra aur Arithmetic se sabse zyada questions aate hain.",
+    tip:"Class 11-12 level Maths. Most questions come from Algebra and Arithmetic.",
     groups:[
-      { title:"Algebra", chips:["Quadratic Equations","Logarithms","Binomial Theorem","Permutations & Combinations","AP / GP / HP","Indices & Surds"] },
-      { title:"Arithmetic", chips:["Ratio & Proportion","Percentage","Time & Work","Speed & Distance","Simple & Compound Interest"] },
-      { title:"Geometry & Trigonometry", chips:["Coordinate Geometry","Lines & Circles","Parabola / Ellipse","Trig Identities","Height & Distance","Inverse Functions"] },
-      { title:"Statistics & Probability", chips:["Averages","Frequency Distribution","Binomial Distribution","Correlation & Regression","Probability Basics","Skewness & Kurtosis"] },
-      { title:"Other Topics", chips:["Set Theory & Functions","Mensuration","Differential Equations"] },
+      {title:"Algebra",chips:["Quadratic Equations","Logarithms","Binomial Theorem","Permutations & Combinations","AP / GP / HP","Indices & Surds"]},
+      {title:"Arithmetic",chips:["Ratio & Proportion","Percentage","Time & Work","Speed & Distance","Simple & Compound Interest"]},
+      {title:"Geometry & Trigonometry",chips:["Coordinate Geometry","Lines & Circles","Parabola / Ellipse","Trig Identities","Height & Distance","Inverse Functions"]},
+      {title:"Statistics & Probability",chips:["Averages","Frequency Distribution","Binomial Distribution","Correlation & Regression","Probability Basics","Skewness & Kurtosis"]},
+      {title:"Other Topics",chips:["Set Theory & Functions","Mensuration","Differential Equations"]}
+    ],
+    questions:[
+      {q:"If x² - 5x + 6 = 0, then what are the values of x?",opts:["x=2, x=3","x=1, x=6","x=-2, x=-3","x=2, x=-3"],ans:0},
+      {q:"What is the value of log₂(32)?",opts:["4","5","6","3"],ans:1},
+      {q:"15 workers complete a work in 12 days. In how many days will 20 workers complete the same work?",opts:["8 days","9 days","10 days","11 days"],ans:1},
+      {q:"A train travels at 60 km/h for 3 hours. What is the total distance covered?",opts:["150 km","180 km","200 km","120 km"],ans:1},
+      {q:"What is 15% of 100?",opts:["10","12","15","20"],ans:2},
+      {q:"What is the 10th term of the AP: 3, 7, 11, 15...?",opts:["39","40","41","38"],ans:0},
+      {q:"What is the value of 5! (5 factorial)?",opts:["60","100","120","24"],ans:2},
+      {q:"What is sin²θ + cos²θ equal to?",opts:["0","2","1","sinθcosθ"],ans:2},
+      {q:"The radius of a circle is 7 cm. What is its area? (π = 22/7)",opts:["144 cm²","154 cm²","132 cm²","176 cm²"],ans:1},
+      {q:"What is the geometric mean of 2 and 8?",opts:["4","5","6","3"],ans:0}
     ]
   },
   {
     id:"reasoning", emoji:"🧩", title:"Logical / Abstract Reasoning",
     marks:"60 marks — 30 questions", pill:"Fast Scoring",
-    tip:"Koi fixed theory nahi — sirf practice se speed aati hai. Roz 20-30 questions karo.",
+    tip:"No fixed theory — speed comes only with practice. Solve 20-30 questions daily.",
     groups:[
-      { title:"Basic Topics", chips:["Number Series","Letter Series","Analogy","Odd One Out","Coding-Decoding"] },
-      { title:"Advanced Topics", chips:["Seating Arrangement","Puzzles","Syllogism","Input-Output","Direction Sense","Blood Relations"] },
-      { title:"Abstract Reasoning", chips:["Pattern Recognition","Figure Series","Matrix Reasoning","Mirror Images"] },
+      {title:"Basic Topics",chips:["Number Series","Letter Series","Analogy","Odd One Out","Coding-Decoding"]},
+      {title:"Advanced Topics",chips:["Seating Arrangement","Puzzles","Syllogism","Input-Output","Direction Sense","Blood Relations"]},
+      {title:"Abstract Reasoning",chips:["Pattern Recognition","Figure Series","Matrix Reasoning","Mirror Images"]}
+    ],
+    questions:[
+      {q:"Series: 2, 6, 12, 20, 30, ? — what is the next number?",opts:["40","42","44","36"],ans:1},
+      {q:"If HOSPITAL is coded as CFRUQNYM, how is DOCTOR coded?",opts:["AFZQBO","GRFQMP","AFZQPE","GRFPLE"],ans:0},
+      {q:"If Mohan is Sohan's brother and Sohan is Geeta's son, what is Mohan's relationship to Geeta?",opts:["Son","Brother","Father","Uncle"],ans:0},
+      {q:"Odd one out: Apple, Mango, Potato, Banana",opts:["Apple","Mango","Potato","Banana"],ans:2},
+      {q:"Walk 5 km South, then 3 km East, then 5 km North — which direction is the starting point from the current location?",opts:["East","West","North","South"],ans:0},
+      {q:"Series: A, C, F, J, O, ? — next letter?",opts:["U","T","V","S"],ans:0},
+      {q:"All dogs are animals. Some animals are in danger. Then:",opts:["All dogs are in danger","No dog is in danger","Some dogs may be in danger","None of the above"],ans:2},
+      {q:"Number analogy: 4:16 :: 7:?",opts:["42","49","56","28"],ans:1},
+      {q:"A person faces North. He turns 90° clockwise, then 180° anticlockwise. Which direction is he facing now?",opts:["North","South","East","West"],ans:3},
+      {q:"Series: 1, 1, 2, 3, 5, 8, 13, ? — next number?",opts:["18","20","21","22"],ans:2}
     ]
   },
   {
     id:"english", emoji:"📖", title:"English Comprehension & Verbal",
     marks:"40 marks — 20 questions", pill:"Easy Marks",
-    tip:"Grammar rules ek baar achhe se padh lo — zyada questions grammar se hi aate hain.",
+    tip:"Learn grammar rules properly — most questions come from grammar.",
     groups:[
-      { title:"Grammar", chips:["Tenses","Articles","Prepositions","Active / Passive Voice","Direct / Indirect Speech","Sentence Correction"] },
-      { title:"Vocabulary", chips:["Synonyms","Antonyms","One Word Substitution","Idioms & Phrases"] },
-      { title:"Reading Skills", chips:["Reading Comprehension","Jumbled Paragraph","Error Spotting","Summary Writing"] },
+      {title:"Grammar",chips:["Tenses","Articles","Prepositions","Active / Passive Voice","Direct / Indirect Speech","Sentence Correction"]},
+      {title:"Vocabulary",chips:["Synonyms","Antonyms","One Word Substitution","Idioms & Phrases"]},
+      {title:"Reading Skills",chips:["Reading Comprehension","Jumbled Paragraph","Error Spotting","Summary Writing"]}
+    ],
+    questions:[
+      {q:"What is a synonym of 'Benevolent'?",opts:["Cruel","Kind","Angry","Lazy"],ans:1},
+      {q:"Choose the correct sentence:",opts:["She don't know the answer","She doesn't knows the answer","She doesn't know the answer","She not know the answer"],ans:2},
+      {q:"Change into Passive Voice: 'I am writing a letter.'",opts:["A letter was written by me","A letter is being written by me","A letter has been written by me","A letter will be written by me"],ans:1},
+      {q:"What is an antonym of 'Happy'?",opts:["Joyful","Sad","Angry","Tired"],ans:1},
+      {q:"Fill in the blank: She has been working here ___ 2010.",opts:["for","since","from","by"],ans:1},
+      {q:"What is the meaning of 'Omnivore'?",opts:["Eats only grass","Eats only meat","Eats everything","Eats nothing"],ans:2},
+      {q:"Find the error: 'He is one of the best player in the team.'",opts:["He is one","of the best","player in","the team"],ans:2},
+      {q:"Indirect speech: 'Ram said, I am going to school'",opts:["Ram said that he was going to school","Ram said that I am going to school","Ram told that he is going to school","Ram said I went to school"],ans:0},
+      {q:"What does 'Loquacious' mean?",opts:["Talkative","Quiet","Gluttonous","Lazy"],ans:0},
+      {q:"Choose the correct article: ___ honest man always tells truth.",opts:["A","An","The","No article"],ans:1}
     ]
   },
   {
     id:"computer", emoji:"💻", title:"Computer Concepts",
     marks:"40 marks — 20 questions", pill:"Theory = Free Marks",
-    tip:"Pure theory hai — ek baar padh lo, yaad rehta hai. C Programming ke 2-3 questions zaroor aate hain.",
+    tip:"Pure theory — read once, it stays. 2-3 questions from C Programming are guaranteed.",
     groups:[
-      { title:"Computer Basics", chips:["CPU Structure","Input / Output Devices","RAM & ROM","Cache Memory","Backup Devices"] },
-      { title:"Data Representation", chips:["Binary & Hexadecimal","Binary Arithmetic","Two's Complement","Floating Point","Boolean Algebra","Truth Tables & Venn Diagrams"] },
-      { title:"Computer Architecture", chips:["Block Structure of Computer","CPU ↔ I/O Communication","Interrupts"] },
-      { title:"Programming & OS", chips:["C Programming Basics","Arrays & Loops","Pointers","Assembly Language","High Level Language","OS Basics","Multiprogramming","Time Sharing OS"] },
+      {title:"Computer Basics",chips:["CPU Structure","Input / Output Devices","RAM & ROM","Cache Memory","Backup Devices"]},
+      {title:"Data Representation",chips:["Binary & Hexadecimal","Binary Arithmetic","Two's Complement","Floating Point","Boolean Algebra","Truth Tables & Venn Diagrams"]},
+      {title:"Computer Architecture",chips:["Block Structure of Computer","CPU ↔ I/O Communication","Interrupts"]},
+      {title:"Programming & OS",chips:["C Programming Basics","Arrays & Loops","Pointers","Assembly Language","High Level Language","OS Basics","Multiprogramming","Time Sharing OS"]}
+    ],
+    questions:[
+      {q:"What is the full form of CPU?",opts:["Central Processing Unit","Computer Processing Unit","Central Program Unit","Central Processing Utility"],ans:0},
+      {q:"What is the binary equivalent of decimal 10?",opts:["1010","1001","1100","1110"],ans:0},
+      {q:"What is the full form of RAM?",opts:["Read Access Memory","Random Access Memory","Read And Memory","Rapid Access Memory"],ans:1},
+      {q:"Which type of device is a keyboard?",opts:["Output","Storage","Input","Processing"],ans:2},
+      {q:"In Boolean Algebra: 1 AND 0 = ?",opts:["1","0","2","undefined"],ans:1},
+      {q:"Which loop is not available in C language?",opts:["for","while","do-while","repeat-until"],ans:3},
+      {q:"How is data stored in ROM?",opts:["Temporary","Volatile","Permanent/Non-volatile","Erasable anytime"],ans:2},
+      {q:"What is the decimal value of hexadecimal 'A'?",opts:["9","10","11","12"],ans:1},
+      {q:"What does an Operating System do?",opts:["Only runs games","Manages between hardware and software","Runs internet","Performs programming"],ans:1},
+      {q:"What does a pointer store in C?",opts:["Value","Address of variable","String","None of these"],ans:1}
     ]
   }
 ];
 
-function getAllChips() {
-  let all = [];
-  subjects.forEach(s => s.groups.forEach(g => g.chips.forEach(c => all.push(s.id+"__"+c))));
+function loadDone(){try{return JSON.parse(localStorage.getItem("mca_done2")||"{}");}catch(e){return{};}}
+function saveDone(d){try{localStorage.setItem("mca_done2",JSON.stringify(d));}catch(e){}}
+
+let done=loadDone();
+
+function getAllChips(){
+  let all=[];
+  subjects.forEach(s=>s.groups.forEach(g=>g.chips.forEach(c=>all.push(s.id+"__"+c))));
   return all;
 }
-
-function loadDone() {
-  try { return JSON.parse(localStorage.getItem("mca_done") || "{}"); } catch(e){ return {}; }
+function getSubjChips(sid){
+  const s=subjects.find(x=>x.id===sid);
+  let all=[];
+  s.groups.forEach(g=>g.chips.forEach(c=>all.push(sid+"__"+c)));
+  return all;
 }
-function saveDone(done) {
-  try { localStorage.setItem("mca_done", JSON.stringify(done)); } catch(e){}
-}
-
-let done = loadDone();
-
-function updateOverall() {
-  const all = getAllChips();
-  const count = all.filter(k => done[k]).length;
-  const pct = all.length ? Math.round(count/all.length*100) : 0;
-  document.getElementById("overallPct").textContent = pct+"%";
-  document.getElementById("overallBar").style.width = pct+"%";
-  document.getElementById("overallSub").textContent = count+" of "+all.length+" topics done";
+function isSubjComplete(sid){
+  return getSubjChips(sid).every(k=>!!done[k]);
 }
 
-function updateSubjBar(sid) {
-  const s = subjects.find(x=>x.id===sid);
-  let all=[], doneCount=0;
-  s.groups.forEach(g => g.chips.forEach(c => {
-    all.push(c);
-    if(done[sid+"__"+c]) doneCount++;
-  }));
-  const pct = all.length ? Math.round(doneCount/all.length*100) : 0;
-  document.getElementById("sp_"+sid).style.width = pct+"%";
-  document.getElementById("spct_"+sid).textContent = pct+"%";
+function updateOverall(){
+  const all=getAllChips();
+  const count=all.filter(k=>done[k]).length;
+  const pct=all.length?Math.round(count/all.length*100):0;
+  document.getElementById("overallPct").textContent=pct+"%";
+  document.getElementById("overallBar").style.width=pct+"%";
+  document.getElementById("overallSub").textContent=count+" of "+all.length+" topics done";
 }
-
-function toggleChip(sid, chipName, el) {
-  const key = sid+"__"+chipName;
-  done[key] = !done[key];
-  saveDone(done);
-  el.classList.toggle("done", !!done[key]);
-  updateSubjBar(sid);
-  updateOverall();
-}
-
-function toggleBody(sid) {
-  const body = document.getElementById("body_"+sid);
-  const chev = document.getElementById("chev_"+sid);
-  const open = body.classList.contains("open");
-  body.classList.toggle("open", !open);
-  chev.classList.toggle("open", !open);
-}
-
-function resetAll() {
-  if(confirm("Sab progress reset kar doon? 🥺")) {
-    done = {};
-    saveDone(done);
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("done"));
-    subjects.forEach(s => {
-      document.getElementById("sp_"+s.id).style.width="0%";
-      document.getElementById("spct_"+s.id).textContent="0%";
-    });
-    updateOverall();
+function updateSubjBar(sid){
+  const chips=getSubjChips(sid);
+  const doneCount=chips.filter(k=>done[k]).length;
+  const pct=chips.length?Math.round(doneCount/chips.length*100):0;
+  const pbar=document.getElementById("sp_"+sid);
+  const ppct=document.getElementById("spct_"+sid);
+  const mbtn=document.getElementById("mockBtn_"+sid);
+  const mnote=document.getElementById("mockNote_"+sid);
+  if(pbar)pbar.style.width=pct+"%";
+  if(ppct)ppct.textContent=pct+"%";
+  if(mbtn){
+    if(isSubjComplete(sid)){
+      mbtn.className="mock-btn unlocked";
+      mbtn.textContent="🚀 Take Mock Test — Unlocked!";
+      mbtn.disabled=false;
+      if(mnote)mnote.textContent="All topics complete! Take the test now 🎉";
+    } else {
+      mbtn.className="mock-btn locked";
+      mbtn.textContent="🔒 Mock Test — Complete All Topics First";
+      mbtn.disabled=true;
+      const rem=getSubjChips(sid).filter(k=>!done[k]).length;
+      if(mnote)mnote.textContent=rem+" topics remaining";
+    }
   }
 }
 
-const wrap = document.getElementById("mainWrap");
-let html = "";
+function toggleChip(sid,chipName,el){
+  const key=sid+"__"+chipName;
+  done[key]=!done[key];
+  saveDone(done);
+  el.classList.toggle("done",!!done[key]);
+  updateSubjBar(sid);
+  updateOverall();
+}
+function toggleBody(sid){
+  const body=document.getElementById("body_"+sid);
+  const chev=document.getElementById("chev_"+sid);
+  const open=body.classList.contains("open");
+  body.classList.toggle("open",!open);
+  chev.classList.toggle("open",!open);
+}
 
-subjects.forEach(s => {
-  let groupsHtml = s.groups.map(g => {
-    let chipsHtml = g.chips.map(c => {
-      const key = s.id+"__"+c;
-      const isDone = !!done[key];
-      return `<span class="chip${isDone?' done':''}" onclick="toggleChip('${s.id}','${c.replace(/'/g,"\\'")}',this)"><span class="ck">✓</span><span class="txt">${c}</span></span>`;
+// ===== MOCK TEST ENGINE =====
+let currentTest={sid:null,qs:[],idx:0,score:0,answers:[]};
+
+function startTest(sid){
+  const s=subjects.find(x=>x.id===sid);
+  const qs=shuffleArr([...s.questions]).slice(0,10);
+  currentTest={sid,qs,idx:0,score:0,answers:Array(qs.length).fill(null)};
+  document.getElementById("modalTitle").textContent=s.emoji+" "+s.title+" — Mock Test";
+  document.getElementById("modalSub").textContent="10 questions • 1 mark for each correct answer";
+  document.getElementById("overlay").className="overlay show";
+  renderQuestion();
+}
+
+function shuffleArr(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+function renderQuestion(){
+  const {qs,idx}=currentTest;
+  const q=qs[idx];
+  const dots=qs.map((_,i)=>{
+    let cls="qd";
+    if(currentTest.answers[i]!==null) cls+= currentTest.answers[i]?"ans-right":"ans-wrong";
+    if(i===idx) cls+=" current";
+    return `<div class="${cls}"></div>`;
+  }).join("");
+
+  const optsHtml=q.opts.map((o,i)=>`
+    <button class="opt" onclick="selectOpt(${i})" id="opt_${i}">${String.fromCharCode(65+i)}. ${o}</button>
+  `).join("");
+
+  document.getElementById("modalBody").innerHTML=`
+    <div class="q-prog">${dots}</div>
+    <div class="q-counter">Question ${idx+1} of ${qs.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${optsHtml}</div>
+    <button class="next-btn" id="nextBtn" onclick="nextQ()">${idx===qs.length-1?"View Result →":"Next Question →"}</button>
+  `;
+}
+
+function selectOpt(i){
+  const {qs,idx}=currentTest;
+  const q=qs[idx];
+  const opts=document.querySelectorAll(".opt");
+  opts.forEach(o=>o.disabled=true);
+  const isCorrect=i===q.ans;
+  opts[i].className="opt "+(isCorrect?"correct":"wrong");
+  if(!isCorrect) opts[q.ans].className="opt show-correct";
+  currentTest.answers[idx]=isCorrect;
+  if(isCorrect) currentTest.score++;
+  document.getElementById("nextBtn").className="next-btn show";
+  const dots=qs.map((_,di)=>{
+    let cls="qd";
+    if(di===idx) cls+=isCorrect?" ans-right":" ans-wrong";
+    else if(currentTest.answers[di]!==null) cls+=currentTest.answers[di]?" ans-right":" ans-wrong";
+    if(di===idx) cls+=" current";
+    return `<div class="${cls}"></div>`;
+  }).join("");
+  document.querySelector(".q-prog").innerHTML=dots;
+}
+
+function nextQ(){
+  currentTest.idx++;
+  if(currentTest.idx>=currentTest.qs.length){showResult();}
+  else{renderQuestion();}
+}
+
+function showResult(){
+  const {score,qs,sid}=currentTest;
+  const total=qs.length;
+  const pct=Math.round(score/total*100);
+  const wrong=total-score;
+  let msg="",color="";
+  if(pct>=80){msg="Excellent! You are fully prepared! 🔥";color="var(--green-text)";}
+  else if(pct>=60){msg="Good performance! Practice a bit more 💪";color="var(--amber-text)";}
+  else{msg="Need more practice. Revise and try again 📚";color="#dc2626";}
+
+  document.getElementById("modalTitle").textContent="Test Result 🎯";
+  document.getElementById("modalSub").textContent="See how well you performed!";
+  document.getElementById("modalBody").innerHTML=`
+    <div class="result-wrap">
+      <div class="result-score">${score}</div>
+      <div class="result-max">out of ${total}</div>
+      <div class="result-pct" style="color:${color}">${pct}%</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-breakdown">
+        <div class="rb-row"><span class="rb-label">Correct Answers</span><span class="rb-val good">✓ ${score}</span></div>
+        <div class="rb-row"><span class="rb-label">Wrong Answers</span><span class="rb-val bad">✗ ${wrong}</span></div>
+        <div class="rb-row"><span class="rb-label">Accuracy</span><span class="rb-val" style="color:${color}">${pct}%</span></div>
+        <div class="rb-row"><span class="rb-label">Passing (60%)</span><span class="rb-val ${pct>=60?'good':'bad'}">${pct>=60?'✓ Pass':'✗ Fail'}</span></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-retry" onclick="startTest('${sid}')">🔄 Try Again</button>
+        <button class="btn-close" onclick="closeModal()">✕ Close</button>
+      </div>
+    </div>`;
+}
+
+function closeModal(){
+  document.getElementById("overlay").className="overlay";
+}
+document.getElementById("overlay").addEventListener("click",function(e){
+  if(e.target===this) closeModal();
+});
+
+// ===== BUILD DOM =====
+const wrap=document.getElementById("mainWrap");
+let html="";
+subjects.forEach(s=>{
+  let groupsHtml=s.groups.map(g=>{
+    let chipsHtml=g.chips.map(c=>{
+      const key=s.id+"__"+c;
+      const isDone=!!done[key];
+      return `<span class="chip${isDone?" done":""}" onclick="toggleChip('${s.id}','${c.replace(/'/g,"\\'")}',this)"><span class="ck">✓ </span><span class="txt">${c}</span></span>`;
     }).join("");
     return `<div class="tg"><div class="tg-title">${g.title}</div><div class="chips">${chipsHtml}</div></div>`;
   }).join("");
 
-  html += `
+  const chips=getSubjChips(s.id);
+  const doneCount=chips.filter(k=>done[k]).length;
+  const pct=chips.length?Math.round(doneCount/chips.length*100):0;
+  const complete=isSubjComplete(s.id);
+  const rem=chips.filter(k=>!done[k]).length;
+
+  html+=`
   <div class="subj">
     <div class="subj-hd" onclick="toggleBody('${s.id}')">
       <div class="subj-left">
@@ -258,22 +478,26 @@ subjects.forEach(s => {
       </div>
       <div class="right-side">
         <span class="marks-pill">${s.pill}</span>
-        <span class="subj-prog" id="spct_${s.id}">0%</span>
+        <span class="subj-prog" id="spct_${s.id}">${pct}%</span>
         <span class="chevron" id="chev_${s.id}">▾</span>
       </div>
     </div>
-    <div class="subj-pbar"><div class="subj-pfill" id="sp_${s.id}" style="width:0%"></div></div>
+    <div class="subj-pbar"><div class="subj-pfill" id="sp_${s.id}" style="width:${pct}%"></div></div>
     <div class="body" id="body_${s.id}">
       ${groupsHtml}
       <div class="tip-box">💡 ${s.tip}</div>
     </div>
+    <div class="mock-btn-wrap">
+      <button class="mock-btn ${complete?"unlocked":"locked"}" id="mockBtn_${s.id}" ${complete?"":"disabled"} onclick="startTest('${s.id}')">
+        ${complete?"🚀 Take Mock Test — Unlocked!":"🔒 Mock Test — Complete All Topics First"}
+      </button>
+      <div class="lock-note" id="mockNote_${s.id}">${complete?"All topics complete! Take the test now 🎉":rem+" topics remaining"}</div>
+    </div>
   </div>`;
 });
 
-html += `<button class="reset-btn" onclick="resetAll()">🔄 Sab Reset Karo</button>`;
-wrap.innerHTML = html;
-
-subjects.forEach(s => updateSubjBar(s.id));
+html+=`<button class="reset-btn" onclick="if(confirm('Reset all progress? 🥺')){done={};saveDone(done);location.reload();}">🔄 Reset All Progress</button>`;
+wrap.innerHTML=html;
 updateOverall();
 toggleBody("maths");
 </script>
